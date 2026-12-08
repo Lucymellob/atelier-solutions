@@ -13,6 +13,10 @@ for (const p of pages) {
   const html = readFileSync(join(root, p), 'utf8');
   for (const r of required) if (!html.includes(r)) fail(`${p}: missing ${r}`);
   if (/lucy\.mellob/i.test(html)) fail(`${p}: old Instagram handle @lucy.mellob found`);
+  // Editorial rule: no numbers, stats or prices in visible copy (only the copyright year is allowed).
+  const text = html.replace(/<script[\s\S]*?<\/script>/g, ' ').replace(/<style[\s\S]*?<\/style>/g, ' ').replace(/<[^>]+>/g, ' ').replace(/© 2026/g, '');
+  const bad = text.match(/\d|\$|\b(views|followers|million)\b/i);
+  if (bad) fail(`${p}: visible copy contains a number or metric near "${text.slice(Math.max(0, bad.index - 30), bad.index + 30).replace(/\s+/g, ' ')}"`);
   const ids = new Set([...html.matchAll(/\bid="([^"]+)"/g)].map((m) => m[1]));
   for (const m of html.matchAll(/(?:src|href)="([^"]+)"/g)) {
     const u = m[1];

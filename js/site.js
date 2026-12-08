@@ -45,18 +45,6 @@
     });
   });
 
-  /* Menu tabs (section is hidden until reworked) */
-  var tabs=d.querySelectorAll('.menu-tab'),track=d.querySelector('.menu-track'),panels=Array.prototype.slice.call(d.querySelectorAll('.menu-panel'));
-  tabs.forEach(function(tab){
-    tab.addEventListener('click',function(){
-      var idx=panels.findIndex(function(p){return p.dataset.panel===tab.dataset.tab;});
-      if(idx<0)return;
-      tabs.forEach(function(t){t.classList.remove('active');});
-      tab.classList.add('active');
-      track.style.transform='translateX(-'+(idx*100)+'%)';
-    });
-  });
-
   /* Gallery carousel */
   var gTrack=d.getElementById('gTrack');
   if(gTrack){
