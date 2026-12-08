@@ -1,0 +1,10 @@
+{
+  "name": "cheflucymello-site",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Static site for cheflucymello.com. No bundler: Vercel serves the repo root.",
+  "scripts": {
+    "build": "node scripts/check.mjs",
+    "preview": "npx --yes serve -l 4173 ."
+  }
+}
