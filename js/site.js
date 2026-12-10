@@ -1,64 +1,49 @@
-(function(){
-  var d=document;
-  /* Mobile nav */
-  var tgl=d.querySelector('.nav-toggle'),links=d.getElementById('navLinks');
-  if(tgl&&links){
-    tgl.addEventListener('click',function(){
-      var open=links.classList.toggle('open');
-      tgl.setAttribute('aria-expanded',open?'true':'false');
-      tgl.setAttribute('aria-label',open?'Close menu':'Open menu');
-    });
-    links.addEventListener('click',function(e){
-      if(e.target.tagName==='A'){links.classList.remove('open');tgl.setAttribute('aria-expanded','false');}
-    });
-    d.addEventListener('keydown',function(e){
-      if(e.key==='Escape'&&links.classList.contains('open')){links.classList.remove('open');tgl.setAttribute('aria-expanded','false');tgl.focus();}
-    });
-  }
+// Menu on small screens
+const nav = document.querySelector('.site-nav');
+const toggle = document.querySelector('.menu-toggle');
 
-  /* Fade-in on scroll */
-  var fades=d.querySelectorAll('.fade');
-  if('IntersectionObserver' in window){
-    var obs=new IntersectionObserver(function(es){es.forEach(function(x){if(x.isIntersecting){x.target.classList.add('in');obs.unobserve(x.target);}});},{threshold:.08});
-    fades.forEach(function(el){obs.observe(el);});
-  }else{fades.forEach(function(el){el.classList.add('in');});}
+if (nav && toggle) {
+  const setOpen = (open) => {
+    nav.classList.toggle('is-open', open);
+    toggle.setAttribute('aria-expanded', open);
+    toggle.textContent = open ? 'Close' : 'Menu';
+    document.body.style.overflow = open ? 'hidden' : '';
+  };
+  toggle.addEventListener('click', () => setOpen(!nav.classList.contains('is-open')));
+  nav.addEventListener('click', (e) => { if (e.target.closest('a')) setOpen(false); });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') setOpen(false); });
+}
 
-  /* Inquiry forms (Formspree) */
-  d.querySelectorAll('form.inquiry-form').forEach(function(form){
-    form.addEventListener('submit',function(e){
-      e.preventDefault();
-      var btn=form.querySelector('.form-btn'),original=btn.textContent;
-      btn.textContent='Sending…';btn.disabled=true;
-      fetch(form.action,{method:'POST',body:new FormData(form),headers:{Accept:'application/json'}})
-        .then(function(res){
-          if(res.ok){btn.textContent='Message sent. Thank you.';form.reset();return;}
-          return res.json().catch(function(){return {};}).then(function(data){
-            btn.textContent=(data.errors&&data.errors[0]&&data.errors[0].message)||'Something went wrong. Try again.';
-            btn.disabled=false;
-            setTimeout(function(){btn.textContent=original;},4000);
-          });
-        })
-        .catch(function(){
-          btn.textContent='Network error. Please try again.';btn.disabled=false;
-          setTimeout(function(){btn.textContent=original;},4000);
-        });
-    });
-  });
-
-  /* Gallery carousel */
-  var gTrack=d.getElementById('gTrack');
-  if(gTrack){
-    var gSlides=d.querySelectorAll('.g-slide'),gPrev=d.getElementById('gPrev'),gNext=d.getElementById('gNext'),gIndex=0;
-    var visible=function(){var w=window.innerWidth;return w>=1024?4:w>=700?3:2;};
-    var update=function(){
-      var v=visible(),max=Math.max(0,gSlides.length-v);
-      if(gIndex>max)gIndex=max;if(gIndex<0)gIndex=0;
-      var sw=gSlides[0].getBoundingClientRect().width;
-      gTrack.style.transform='translateX(-'+(gIndex*(sw+16))+'px)';
-      gPrev.disabled=gIndex===0;gNext.disabled=gIndex>=max;
+// Inquiry forms post to Formspree without leaving the page
+document.querySelectorAll('form[data-inquiry]').forEach((form) => {
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const button = form.querySelector('button[type="submit"]');
+    const label = button.textContent;
+    const reset = (text) => {
+      button.textContent = text;
+      button.disabled = false;
+      setTimeout(() => { button.textContent = label; }, 4000);
     };
-    gPrev.addEventListener('click',function(){gIndex-=visible();update();});
-    gNext.addEventListener('click',function(){gIndex+=visible();update();});
-    window.addEventListener('resize',update);window.addEventListener('load',update);update();
-  }
-})();
+
+    button.textContent = 'Sending…';
+    button.disabled = true;
+
+    try {
+      const res = await fetch(form.action, {
+        method: 'POST',
+        body: new FormData(form),
+        headers: { Accept: 'application/json' },
+      });
+      if (res.ok) {
+        form.reset();
+        button.textContent = 'Thank you. I’ll be in touch.';
+        return;
+      }
+      const data = await res.json().catch(() => ({}));
+      reset(data.errors?.[0]?.message || 'Something went wrong. Please try again.');
+    } catch {
+      reset('Network error. Please try again.');
+    }
+  });
+});

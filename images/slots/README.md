@@ -11,7 +11,7 @@ of the same name (keep the filename, ideally 1400px on the long edge, under ~500
 | `private-dining-plate.jpg` | Private Dining, "In the kitchen" section (portrait) |
 | `x-table.jpg` | The X Table page hero and homepage card (wide landscape) |
 | `x-table-detail.jpg` | The X Table band (homepage and X Table page) (portrait or square) |
-| `x-table-place-setting.jpg` | Spare slot, not currently used |
+| `x-table-place-setting.jpg` | The X Table page, smaller overlapping photo |
 | `brand-hero.jpg` | Brand Partnerships hero and homepage card (portrait) |
 | `brand-activation.jpg` | Brand activations sections (portrait) |
 | `about.jpg` | Homepage About (portrait) |

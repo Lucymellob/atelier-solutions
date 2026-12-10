@@ -1,287 +1,90 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-<meta charset="UTF-8"/>
-<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-<title>The X Table · Chef in Residence Lucy Mello</title>
-<meta name="description" content="The X Table is an experiential dinner series built like a piece of art, for founders, creators and collectors. Chef in residence: Lucy Mello."/>
-<meta name="author" content="Chef Lucy Mello"/>
-<meta name="theme-color" content="#0A0A0A"/>
-<link rel="canonical" href="https://cheflucymello.com/the-x-table"/>
-<script>document.documentElement.classList.add('js')</script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>The X Table · Lucy Mello, Chef in Residence</title>
+  <meta name="description" content="The X Table is a dinner built like a piece of art, for founders, creators and collectors. Lucy Mello is chef in residence.">
+  <meta name="theme-color" content="#0b0a09">
+  <link rel="canonical" href="https://cheflucymello.com/the-x-table">
 
-<!-- Vercel Web Analytics -->
-<script defer src="/_vercel/insights/script.js"></script>
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Lucy Mello">
+  <meta property="og:title" content="The X Table · Lucy Mello, Chef in Residence">
+  <meta property="og:description" content="The X Table is a dinner built like a piece of art, for founders, creators and collectors. Lucy Mello is chef in residence.">
+  <meta property="og:url" content="https://cheflucymello.com/the-x-table">
+  <meta property="og:image" content="https://cheflucymello.com/images/og/the-x-table.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Hands reaching across a shared table of small dishes">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="The X Table · Lucy Mello, Chef in Residence">
+  <meta name="twitter:description" content="The X Table is a dinner built like a piece of art, for founders, creators and collectors. Lucy Mello is chef in residence.">
+  <meta name="twitter:image" content="https://cheflucymello.com/images/og/the-x-table.jpg">
 
-<!-- Open Graph -->
-<meta property="og:type" content="website"/>
-<meta property="og:site_name" content="Chef Lucy Mello"/>
-<meta property="og:title" content="The X Table · Chef in Residence Lucy Mello"/>
-<meta property="og:description" content="The X Table is an experiential dinner series built like a piece of art, for founders, creators and collectors. Chef in residence: Lucy Mello."/>
-<meta property="og:url" content="https://cheflucymello.com/the-x-table"/>
-<meta property="og:image" content="https://cheflucymello.com/images/og/the-x-table.jpg"/>
-<meta property="og:image:width" content="1200"/>
-<meta property="og:image:height" content="630"/>
-<meta property="og:image:alt" content="Hands reaching across a shared table of small dishes"/>
-<meta property="og:locale" content="en_US"/>
-
-<!-- Twitter -->
-<meta name="twitter:card" content="summary_large_image"/>
-<meta name="twitter:title" content="The X Table · Chef in Residence Lucy Mello"/>
-<meta name="twitter:description" content="The X Table is an experiential dinner series built like a piece of art, for founders, creators and collectors. Chef in residence: Lucy Mello."/>
-<meta name="twitter:image" content="https://cheflucymello.com/images/og/the-x-table.jpg"/>
-<meta name="twitter:image:alt" content="Hands reaching across a shared table of small dishes"/>
-
-<!-- Structured data -->
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@graph": [
-    {
-      "@type": "Person",
-      "@id": "https://cheflucymello.com/#person",
-      "name": "Lucy Mello",
-      "alternateName": "Chef Lucy Mello",
-      "jobTitle": "Private Chef",
-      "url": "https://cheflucymello.com/",
-      "image": "https://cheflucymello.com/images/slots/hero.jpg",
-      "worksFor": {
-        "@id": "https://cheflucymello.com/#business"
-      },
-      "sameAs": [
-        "https://www.instagram.com/cheflucymello/",
-        "https://www.instagram.com/the.x.table/",
-        "https://www.instagram.com/thebasic.host/",
-        "https://thextable.com",
-        "https://thebasic.host"
-      ],
-      "nationality": "Brazilian",
-      "knowsAbout": [
-        "Brazilian cuisine",
-        "French technique",
-        "Fine dining",
-        "Private dining",
-        "Hospitality",
-        "Recipe development",
-        "Culinary collaborations"
-      ]
-    },
-    {
-      "@type": [
-        "LocalBusiness",
-        "FoodService"
-      ],
-      "@id": "https://cheflucymello.com/#business",
-      "name": "Chef Lucy Mello",
-      "description": "Private chef in Miami. Intimate dinners, The X Table, and culinary collaborations and brand activations. French technique at the core, Brazilian at heart.",
-      "url": "https://cheflucymello.com/",
-      "image": "https://cheflucymello.com/images/slots/hero.jpg",
-      "founder": {
-        "@id": "https://cheflucymello.com/#person"
-      },
-      "areaServed": [
-        {
-          "@type": "City",
-          "name": "Miami"
-        },
-        {
-          "@type": "AdministrativeArea",
-          "name": "South Florida"
-        }
-      ],
-      "address": {
-        "@type": "PostalAddress",
-        "addressLocality": "Miami",
-        "addressRegion": "FL",
-        "addressCountry": "US"
-      },
-      "servesCuisine": [
-        "Brazilian",
-        "French",
-        "Mediterranean",
-        "Contemporary"
-      ],
-      "sameAs": [
-        "https://www.instagram.com/cheflucymello/"
-      ],
-      "makesOffer": [
-        {
-          "@type": "Offer",
-          "itemOffered": {
-            "@type": "Service",
-            "name": "Private Dining"
-          }
-        },
-        {
-          "@type": "Offer",
-          "itemOffered": {
-            "@type": "Service",
-            "name": "The X Table"
-          }
-        },
-        {
-          "@type": "Offer",
-          "itemOffered": {
-            "@type": "Service",
-            "name": "Brand Partnerships"
-          }
-        },
-        {
-          "@type": "Offer",
-          "itemOffered": {
-            "@type": "Service",
-            "name": "Brand Activations"
-          }
-        },
-        {
-          "@type": "Offer",
-          "itemOffered": {
-            "@type": "Service",
-            "name": "Dinner Clubs"
-          }
-        },
-        {
-          "@type": "Offer",
-          "itemOffered": {
-            "@type": "Service",
-            "name": "Weekly Chef Service"
-          }
-        },
-        {
-          "@type": "Offer",
-          "itemOffered": {
-            "@type": "Service",
-            "name": "Vacation Homes"
-          }
-        },
-        {
-          "@type": "Offer",
-          "itemOffered": {
-            "@type": "Service",
-            "name": "Corporate Experiences"
-          }
-        }
-      ]
-    },
-    {
-      "@type": "WebSite",
-      "@id": "https://cheflucymello.com/#website",
-      "url": "https://cheflucymello.com/",
-      "name": "Chef Lucy Mello",
-      "description": "Private chef in Miami. French technique at the core, Brazilian at heart.",
-      "publisher": {
-        "@id": "https://cheflucymello.com/#business"
-      },
-      "inLanguage": "en-US"
-    },
-    {
-      "@type": "Event",
-      "name": "The X Table",
-      "description": "An experiential dinner series built like a piece of art, for founders, creators and collectors. Guests help build the evening, and the table makes a piece of art together.",
-      "url": "https://thextable.com",
-      "performer": {
-        "@id": "https://cheflucymello.com/#person"
-      }
-    }
-  ]
-}
-</script>
-
-<link rel="preconnect" href="https://fonts.googleapis.com"/>
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
-<link rel="stylesheet" href="/css/site.css"/>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=DM+Sans:wght@300;400&family=Mrs+Saint+Delafield&display=swap">
+  <link rel="stylesheet" href="/css/site.css">
+  <script defer src="/_vercel/insights/script.js"></script>
+  <script defer src="/js/site.js"></script>
 </head>
 <body>
-<a class="skip" href="#main">Skip to content</a>
-<header class="nav">
-  <a href="/" class="logo">Chef Lucy Mello</a>
-  <div class="nav-right">
-    <ul class="nav-links" id="navLinks"><li><a href="/private-dining">Private Dining</a></li><li><a href="/the-x-table" aria-current="page">The X Table</a></li><li><a href="/brand-partnerships">Brand Partnerships</a></li><li><a href="/#gallery">Portfolio</a></li><li><a href="/#about">About</a></li></ul>
-    <a href="#contact" class="nav-cta">Inquire</a>
-    <button class="nav-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="navLinks"><span></span><span></span><span></span></button>
-  </div>
-</header>
-<main id="main">
-<div class="phero">
-  <div class="phero-text">
-    <p class="crumb"><a href="/">Home</a> &nbsp;/&nbsp; The X Table</p>
-    <h1 class="hero-hed">The<br>X <em>Table.</em></h1>
-    <p class="hero-sub">A dinner built like a piece of art. I am chef in residence.</p>
-    <div class="actions"><a href="https://thextable.com" target="_blank" rel="noopener" class="btn btn-dark">Visit thextable.com</a><a href="#contact" class="btn-quiet">Send a note</a></div>
-  </div>
-  <div class="phero-img"><img fetchpriority="high" src="/images/slots/x-table.jpg" alt="Hands reaching across a shared table of small dishes" style="object-position:55% center"/></div>
-</div>
+  <a class="skip" href="#main">Skip to content</a>
 
-<section class="sec">
-  <div class="wrap">
-    <div class="svc-head fade">
-      <span class="s-eye">The evening</span>
-      <h2 class="s-title">Come to eat.<br>Leave having <em>made something.</em></h2>
-      <p class="s-body">An experiential dinner series for founders, creators and collectors. Guests help build part of the meal, and by the end of the night the table has created a piece of art together.</p>
-    </div>
-    <div class="tenets fade">
-      <div class="tenet"><h3>The table</h3><p>Founders, creators and collectors, gathered at one table.</p></div>
-      <div class="tenet"><h3>The meal</h3><p>A tasting built around participation, with guests helping shape the dinner.</p></div>
-      <div class="tenet"><h3>The art</h3><p>One piece, made together, by the end of the night.</p></div>
-    </div>
-  </div>
-</section>
+  <header class="site-header">
+    <a class="wordmark signature" href="/">Lucy Mello</a>
+    <nav class="site-nav" aria-label="Main">
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="nav-list">Menu</button>
+      <ul id="nav-list">
+        <li><a href="/private-dining">Private dining</a></li>
+        <li><a href="/the-x-table" aria-current="page">The X Table</a></li>
+        <li><a href="/brand-partnerships">Brands</a></li>
+        <li><a href="/#write">Write to me</a></li>
+      </ul>
+    </nav>
+  </header>
 
-<section class="band flip">
-  <div class="band-img"><img loading="lazy" src="/images/slots/x-table-detail.jpg" alt="Candlelit table with a printed menu card"/></div>
-  <div class="band-body fade">
-    <span class="s-eye">Chef in residence</span>
-    <h2 class="s-title">Where the food<br>is the <em>excuse.</em></h2>
-    <p class="s-body">The best dinners are about the people around the table and the moments that happen when they connect. At The X Table, I cook the meal that gets us there.</p>
-    <div class="actions"><a class="btn btn-light" href="https://thextable.com" target="_blank" rel="noopener">Visit thextable.com</a><a class="btn-quiet" href="https://www.instagram.com/the.x.table/" target="_blank" rel="noopener">@the.x.table on Instagram</a></div>
-  </div>
-</section>
-<section id="contact" class="contact">
-  <div class="c-left fade">
-    <span class="s-eye">The X Table</span>
-    <h2 class="s-title">A note,<br>an <em>idea?</em></h2>
-    <p>Send me a few words. For the series itself, visit thextable.com.</p>
-    <p class="alt">Prefer Instagram? Message <a href="https://www.instagram.com/cheflucymello/" target="_blank" rel="noopener">@cheflucymello</a> or <a href="https://www.instagram.com/the.x.table/" target="_blank" rel="noopener">@the.x.table</a>.</p>
-  </div>
-  <form class="form inquiry-form fade" action="https://formspree.io/f/mdarlvvn" method="POST">
-    <div class="form-row"><div><label class="sr" for="f-name">Your name</label><input id="f-name" type="text" name="name" placeholder="Your name" required/></div><div><label class="sr" for="f-email">Email address</label><input id="f-email" type="email" name="email" placeholder="Email address" required/></div></div>
-    <div><label class="sr" for="f-phone">Phone number</label><input id="f-phone" type="tel" name="phone" placeholder="Phone number"/></div>
-    <div><label class="sr" for="f-interest">What are you interested in?</label><select id="f-interest" name="interest"><option value="" disabled selected>What are you interested in?</option><option>Attending a dinner</option><option>Partnering with The X Table</option><option>Press or collaboration</option><option>Something else</option></select></div>
-    <div><label class="sr" for="f-message">Tell me a little about yourself…</label><textarea id="f-message" name="message" placeholder="Tell me a little about yourself…" required></textarea></div>
-    <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" style="display:none" aria-hidden="true"/>
-    <input type="hidden" name="_subject" value="New inquiry — The X Table"/>
-    <button type="submit" class="form-btn">Send inquiry</button>
-  </form>
-</section>
-</main>
-<footer class="footer">
-  <div class="f-grid">
-    <div>
-      <a class="f-brand" href="/">Chef Lucy Mello</a>
-      <p>Private chef in Miami. French technique at the core, Brazilian at heart.</p>
-    </div>
-    <div>
-      <h4>Work with me</h4>
-      <ul>
-        <li><a href="/private-dining">Private Dining</a></li>
-        <li><a href="/the-x-table">The X Table</a></li>
-        <li><a href="/brand-partnerships">Brand Partnerships &amp; Activations</a></li>
-      </ul>
-    </div>
-    <div>
-      <h4>Follow &amp; explore</h4>
-      <ul>
-        <li><a href="https://www.instagram.com/cheflucymello/" target="_blank" rel="noopener">Instagram @cheflucymello</a></li>
-        <li><a href="https://www.instagram.com/the.x.table/" target="_blank" rel="noopener">Instagram @the.x.table</a></li>
-        <li><a href="https://www.instagram.com/thebasic.host/" target="_blank" rel="noopener">Instagram @thebasic.host</a></li>
-        <li><a href="https://thextable.com" target="_blank" rel="noopener">thextable.com</a></li>
-        <li><a href="https://thebasic.host" target="_blank" rel="noopener">thebasic.host</a></li>
-      </ul>
-    </div>
-  </div>
-  <div class="f-bottom"><span>© 2026 Chef Lucy Mello · Miami, Florida</span><span>cheflucymello.com</span></div>
-</footer>
-<script src="/js/site.js" defer></script>
+  <main id="main">
+    <section class="page-opening">
+      <h1>The X <em>Table</em></h1>
+      <figure>
+        <img src="/images/slots/x-table.jpg" alt="Hands reaching across a shared table of small dishes" fetchpriority="high">
+        <figcaption>Everyone’s hands in it.</figcaption>
+      </figure>
+      <p class="lead">A dinner built like a piece of art. I’m chef in residence.</p>
+    </section>
+
+    <section class="prose-block" aria-label="About The X Table">
+      <aside>Founders, creators and collectors, at one table</aside>
+      <div class="prose">
+        <p class="first">Guests help make part of the meal, and by the end of the night, the table has made something together.</p>
+        <p>I cook the dinner that gets us there. For dates and seats, everything lives on The X Table’s own site.</p>
+        <a class="big-link link" href="https://thextable.com" target="_blank" rel="noopener">thextable.com</a>
+        <p class="after">Follow along at <a class="link" href="https://www.instagram.com/the.x.table/" target="_blank" rel="noopener">@the.x.table</a>, or <a class="link" href="/#write">write to me</a>.</p>
+      </div>
+    </section>
+
+    <section class="pair-block" aria-label="At the table">
+      <figure>
+        <img src="/images/slots/x-table-detail.jpg" alt="Candlelit table with a printed menu card" loading="lazy">
+        <figcaption>The table, by candlelight.</figcaption>
+      </figure>
+      <figure>
+        <img src="/images/slots/x-table-place-setting.jpg" alt="A place setting with a printed menu and navy napkin" loading="lazy">
+        <figcaption>A place set and waiting.</figcaption>
+      </figure>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <a class="signature" href="/">Lucy Mello</a>
+    <ul>
+      <li><a class="link" href="https://www.instagram.com/cheflucymello/" target="_blank" rel="noopener">Instagram</a></li>
+      <li><a class="link" href="https://thextable.com" target="_blank" rel="noopener">The X Table</a></li>
+      <li><a class="link" href="https://thebasic.host" target="_blank" rel="noopener">The Basic Host</a></li>
+    </ul>
+    <small>© 2026 Lucy Mello, private chef in Miami. Also: The Basic Host, and The Basic, my dessert brand.</small>
+  </footer>
 </body>
 </html>
